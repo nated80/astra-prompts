@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra Prompts · @nated80</title>
+<style>
+:root{color-scheme:dark;--lime:#c5ff47;--ink:#0b1214;--soft:#a6b5ba;--edge:#314043;--red:#ff7764}*{box-sizing:border-box}body{margin:0;background:var(--ink);color:#f5f8f9;font:16px/1.5 Arial,sans-serif}main{max-width:1160px;margin:auto;padding:0 32px 34px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:80px;border-bottom:1px solid var(--edge)}.logo{display:flex;gap:10px;align-items:center;font-size:22px;letter-spacing:-.8px;font-weight:bold}svg{color:var(--lime)}a{color:var(--lime);text-decoration:none}small,.tag,header a,.no{font:13px/1.5 monospace;letter-spacing:.04em;color:var(--soft)}.tag{color:var(--lime);font-size:12px;text-transform:uppercase}.intro{padding:34px 0 26px;display:flex;align-items:center;justify-content:space-between;gap:16px}h1,h2,p{margin:0}h1{font-size:clamp(32px,4.5vw,60px);line-height:1.08;letter-spacing:-.055em}h1 i{color:var(--lime);font-style:normal}.intro p{color:var(--soft);margin:9px 0 0}.layout{display:grid;grid-template-columns:34% 1fr;gap:22px;align-items:start}article,aside{background:#121d20;border:1px solid var(--edge);border-radius:18px;min-width:0}aside{padding:16px 12px 10px}input,textarea,button{font:inherit;color:inherit}input[type=search],textarea{background:var(--ink);border:1px solid #415155;border-radius:10px;width:100%;padding:11px 13px}button{cursor:pointer;background:transparent;border:0}button:hover{background:#223136}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:1px}#filters{display:flex;gap:4px;margin:12px 0;flex-wrap:wrap}#filters button{padding:7px 9px;font-size:13px;border-radius:20px;color:var(--soft)}#filters [aria-pressed=true]{color:var(--ink);background:var(--lime)}#list button{display:flex;gap:13px;align-items:center;text-align:left;width:100%;padding:12px 10px;line-height:1.3;border-radius:8px;font-size:15px}#list button[aria-current=true]{background:#283822;color:var(--lime)}#list [aria-current=true] .no{color:inherit}article{padding:26px}h2{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.04em;margin:12px 0 6px}#desc{color:var(--soft);margin-bottom:18px}#instructions{white-space:pre-line;line-height:1.55;margin:18px 0}#copy{background:var(--lime);color:var(--ink);font-weight:bold;min-height:46px;padding:10px 22px;border-radius:10px}#copy:hover{filter:brightness(1.08)}summary{cursor:pointer;color:var(--lime);font-size:15px}details{margin-top:18px;border-top:1px solid var(--edge);padding-top:16px}#check{padding-top:10px}label{font-weight:bold;font-size:14px}#reset{color:var(--lime);font-size:14px;padding:6px 0}textarea{resize:vertical;min-height:100px;font-size:16px;display:block;margin:4px 0 12px}footer{font-size:14px;color:var(--soft);margin-top:24px}#demo{background:#0a1214;padding:16px;border:1px solid var(--edge);border-radius:12px}#demo b{font-size:26px;letter-spacing:-.035em}#demo input{width:100%;accent-color:var(--lime);cursor:pointer;margin:12px 0 0}#demo .row{align-items:baseline}.bars{display:flex;gap:4px;margin:12px 0}.bars i{display:block;background:var(--lime);height:6px;border-radius:3px;flex:1}.bars i:last-child{background:var(--red)}[hidden]{display:none!important}#fallback{height:200px}#count{display:none}#list p{padding:12px;font-size:14px}#status{color:var(--lime);font-size:13px}#status:empty{display:none}
+@media(max-width:850px){main{padding:0 16px 24px}.layout{display:block}aside{margin-bottom:14px}#list{max-height:144px;overflow:auto}#list button{min-height:44px}.intro{padding:22px 0}header{height:60px}article{padding:17px}footer,.actions{flex-direction:column;align-items:start}#copy{width:100%}#count{display:block}.intro p{font-size:14px}.logo{font-size:19px}#demo b{font-size:22px}#demo .row{gap:6px}#demo small{font-size:11px}}
+</style>
+<main><header><span class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-width="4" d="M15 0V30M0 15H30M4 4L26 26M4 26L26 4"/></svg>Astra Prompts</span><a href="https://x.com/nated80">@nated80 ↗</a></header>
+<section class="intro"><div><h1>Put the hype <i>to the test.</i></h1><p id="intro"></p></div></section>
+<div class="layout"><aside><input type="search" id="search" aria-label="Search prompts" placeholder="Search prompts…"><div id="filters"></div><small id="count"></small><div id="list"></div></aside>
+<article><div class="row"><span id="number" class="tag"></span><small id="group"></small></div><h2 id="title"></h2><p id="desc"></p>
+<div id="demo"><div class="row"><small>HYPOTHETICAL · BEFORE FEES</small><b id="result"></b></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="row"><label for="loss">9 wins × $10</label><label for="loss">1 loss × <span id="amount"></span></label></div><input id="loss" type="range" min="10" max="300" step="10" value="150" aria-label="Change the single loss in dollars"></div>
+<p id="instructions"></p><div class="row"><label for="input" id="label"></label><button id="reset">Reset sample</button></div><textarea id="input" spellcheck="false"></textarea>
+<div class="row actions"><small>Use only public or fictional data.</small><button id="copy">Copy prompt + input</button></div><p id="status" aria-live="polite"></p><textarea id="fallback" hidden readonly aria-label="Select and copy prompt"></textarea>
+<details id="answer"><summary id="summary">Check the sample answer</summary><p id="check"></p></details></article></div>
+<footer><span>Offline prompt builder · No data sent · Check AI answers against original sources.</span><a href="https://x.com/nated80">Suggest a prompt ↗</a></footer>
+</main><script>
+const prompts=%%DATA%%;
+const $=id=>document.getElementById(id), set=(id,s)=>$(id).textContent=s, pad=i=>String(i+1).padStart(2,'0');
+let current=0, group='All', saved=prompts.map(x=>x.sample), loss=150;
+set('intro',prompts.length+' free prompts. Edit an example, copy it and paste it into your AI chat.');
+function clearStatus(){$('fallback').hidden=true;set('status','')}
+function draw(){
+ const filters=$('filters'),list=$('list');filters.replaceChildren();list.replaceChildren();
+ for(const g of ['All',...new Set(prompts.map(d=>d.group))]){
+ let btn=document.createElement('button');btn.textContent=g;btn.setAttribute('aria-pressed',g===group);btn.onclick=()=>{group=g;draw()};filters.append(btn)}
+ const q=$('search').value.trim().toLowerCase();
+ prompts.forEach((d,i)=>{
+ if((group!=='All'&&group!==d.group)||![d.title,d.hook,d.group,d.sample,d.prompt].join(' ').toLowerCase().includes(q))return;
+ let btn=document.createElement('button'),n=document.createElement('span');n.className='no';n.textContent=pad(i);btn.append(n,d.title);btn.setAttribute('aria-current',current===i);
+ btn.onclick=()=>{location.hash=d.id;show(i);if(innerWidth<=850)document.querySelector('article').scrollIntoView({block:'start'})};list.append(btn)});
+ set('count',list.children.length+' prompts');
+ if(!list.children.length){let p=document.createElement('p');p.textContent='No matches. Clear the search or try All.';list.append(p)}
+}
+function dollars(v){return(v<0?'−':v>0?'+':'')+'$'+Math.abs(v)}
+function lossText(){return 'Hypothetical, before fees. Nine trades gained $10 each. One trade lost $'+loss+'.'}
+function refresh(){
+ clearStatus();let live=current===0&&saved[0]===lossText();$('demo').hidden=!live;
+ set('summary',live?'Check the calculation':'Check the original sample answer');
+ if(live){let net=90-loss;set('amount','$'+loss);$('loss').value=loss;set('result',dollars(net));$('result').style.color=net<0?'var(--red)':'var(--lime)';
+ set('check','9 × $10 = $90. Subtract $'+loss+' for '+dollars(net)+', or '+dollars(net/10)+' per trade. Break-even is a $90 loss before fees. Costs, selection method and a longer record are missing.')}
+ else set('check',prompts[current].check);
+}
+function show(i){current=i;let d=prompts[i];set('number','Prompt / 0'+pad(i));for(let k of ['title','group','label'])set(k,d[k]);set('desc',d.hook);set('instructions',d.prompt);$('input').value=saved[i];$('answer').open=false;refresh();draw()}
+$('loss').oninput=e=>{loss=Number(e.target.value);$('input').value=saved[0]=lossText();refresh()};
+$('input').oninput=e=>{saved[current]=e.target.value;$('answer').open=false;refresh()};
+$('reset').onclick=()=>{if(!current)loss=150;saved[current]=prompts[current].sample;show(current)};
+$('copy').onclick=async()=>{
+ let input=$('input').value.trim();if(!input){set('status','Enter an example first.');$('input').focus();return}
+ const body=prompts[current].body+input;
+ try{await navigator.clipboard.writeText(body);set('status','Copied. Paste it into your AI chat.')}
+ catch{let el=$('fallback');el.hidden=false;el.value=body;el.focus();el.select();set('status','Use your device’s Copy command on the selected text below.')}
+};
+$('search').oninput=draw;
+function fromHash(){show(Math.max(0,prompts.findIndex(d=>d.id===location.hash.slice(1))))}
+window.onhashchange=()=>{if(prompts[current].id!==location.hash.slice(1))fromHash()};fromHash();
+</script></html>
